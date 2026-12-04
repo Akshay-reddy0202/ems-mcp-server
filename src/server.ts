@@ -9,6 +9,7 @@ import { registerEmployeeTools } from "./tools/employee.tools.js";
 import { registerDepartmentTools } from "./tools/department.tools.js";
 import { registerDesignationTools } from "./tools/designation.tools.js";
 import { registerDashboardTools } from "./tools/dashboard.tools.js";
+import { registerProfileTools } from "./tools/profile.tools.js";
 
 export const createEmsMcpServer = (ctx?: McpRequestContext): McpServer => {
   const server = new McpServer(
@@ -34,5 +35,6 @@ export const createEmsMcpServer = (ctx?: McpRequestContext): McpServer => {
   registerDepartmentTools(server, apiClient);
   registerDesignationTools(server, apiClient);
   registerDashboardTools(server, apiClient);
+  registerProfileTools(server, apiClient);
   return server;
 };
