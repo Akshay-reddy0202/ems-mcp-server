@@ -6,6 +6,7 @@ import { EmsApiClient } from "./clients/ems-api.client.js";
 import { env } from "./config/env.js";
 import { extractBearerToken } from "./utils/auth.js";
 import { registerEmployeeTools } from "./tools/employee.tools.js";
+import { registerDepartmentTools } from "./tools/department.tools.js";
 
 export const createEmsMcpServer = (ctx?: McpRequestContext): McpServer => {
   const server = new McpServer(
@@ -28,5 +29,6 @@ export const createEmsMcpServer = (ctx?: McpRequestContext): McpServer => {
 
   const apiClient = new EmsApiClient(token);
   registerEmployeeTools(server, apiClient);
+  registerDepartmentTools(server, apiClient);
   return server;
 };
